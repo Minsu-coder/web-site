@@ -1,0 +1,122 @@
+:root {
+    --background: oklch(0.1963 0.0292 251.51);
+    --foreground: oklch(0.8722 0.0225 243.84);
+    --header-background: oklch(0.2483 0.0357 254.15);
+    --footer-background: oklch(0.1983 0.0161 256.83);
+
+    --primary: oklch(0.6054 0.2137 262.46);
+
+    --primary-foreground: oklch(1 0 0);
+    --menu-foreground: rgb(160, 177, 197);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    color: var(--foreground);
+    font-family: Overpass, -apple-system, BlinkMacSystemFont, Segoe UI, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+}
+
+.container {
+    margin: 0 auto;
+    min-width: 320px;
+    padding-left: 20px;
+    padding-right: 20px;
+    width: 100%;
+    max-width: 1440px;
+}
+
+body {
+    background-color: var(--background);
+    width: 100%;
+    overflow-x: hidden;
+    min-height: 100vh;
+    height: auto;
+}
+
+header {
+    background-color: var(--header-background);
+    height: 68px;
+    display: flex;
+    align-items: center;
+}
+
+.header {
+    align-items: center;
+    display: flex;
+    height: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 1050px;
+    width: 100%;
+    justify-content: space-between;
+}
+
+footer {
+    background-color: var(--footer-background);
+}
+
+.menu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    & a{
+        padding: 18px 16px;
+        color:var(--menu-foreground);
+    }
+}
+
+.logo {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    & img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+    }
+}
+
+.cover {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    & img {
+        aspect-ratio: 728/90;
+        object-fit: contain;
+        object-position: center;
+        width: 728px;
+    }
+}
+
+button {
+    border: none;
+    border-radius: 6px;
+    padding: 10px 15px;
+    cursor: pointer;
+
+    &:hover {
+        outline: none;
+    }
+
+    &.default {
+        background-color: var(--primary);
+        color: var(--primary-foreground);
+        font-weight: 800;
+    }
+
+    &.ghost {
+        background-color: transparent;
+    }
+}
+
+@media (min-width: 1040px) and (max-width: 1540px) {
+    .container {
+        max-width: 1140px;
+        padding-left: 50px;
+        padding-right: 50px;
+    }
+}
